@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
-
 class Therapist extends Model
 {
     protected $fillable = [
@@ -18,11 +15,9 @@ class Therapist extends Model
         'image_url',
         'specialties',
     ];
-
     protected $casts = [
         'specialties' => 'array',
     ];
-
     public function appointments()
     {
         return $this->hasMany(Appointment::class);

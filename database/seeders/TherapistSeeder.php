@@ -1,15 +1,9 @@
 <?php
-
 namespace Database\Seeders;
-
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-
 class TherapistSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         \App\Models\Therapist::create([
@@ -22,9 +16,8 @@ class TherapistSeeder extends Seeder
             'rating' => 4.9,
             'review_count' => 127,
             'image_url' => 'https://ui-avatars.com/api/?name=Emily+Watson&background=random',
-            'specialties' => json_encode(['Anxiety', 'Stress Management', 'CBT']),
+            'specialties' => ['Anxiety', 'Stress Management', 'CBT'],
         ]);
-
         \App\Models\Therapist::create([
             'name' => 'Dr. Michael Chen',
             'title' => 'Specializing in depression',
@@ -35,9 +28,8 @@ class TherapistSeeder extends Seeder
             'rating' => 4.8,
             'review_count' => 94,
             'image_url' => 'https://ui-avatars.com/api/?name=Michael+Chen&background=random',
-            'specialties' => json_encode(['Depression', 'Life Transitions', 'Mindfulness']),
+            'specialties' => ['Depression', 'Life Transitions', 'Mindfulness'],
         ]);
-
         \App\Models\Therapist::create([
             'name' => 'Dr. Sarah Johnson',
             'title' => 'Family Therapist',
@@ -48,9 +40,8 @@ class TherapistSeeder extends Seeder
             'rating' => 5.0,
             'review_count' => 156,
             'image_url' => 'https://ui-avatars.com/api/?name=Sarah+Johnson&background=random',
-            'specialties' => json_encode(['Family Therapy', 'Couples Counseling']),
+            'specialties' => ['Family Therapy', 'Couples Counseling'],
         ]);
-        
         \App\Models\Therapist::create([
             'name' => 'Dr. James Martinez',
             'title' => 'Clinical Psychiatrist',
@@ -61,7 +52,7 @@ class TherapistSeeder extends Seeder
             'rating' => 4.7,
             'review_count' => 82,
             'image_url' => 'https://ui-avatars.com/api/?name=James+Martinez&background=random',
-            'specialties' => json_encode(['Psychiatry', 'Medication Management']),
+            'specialties' => ['Psychiatry', 'Medication Management'],
         ]);
     }
 }

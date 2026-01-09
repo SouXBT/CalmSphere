@@ -15,11 +15,9 @@
                     <span>{{ $module->exercises_count }} exercises</span>
                 </div>
             </div>
-
             <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 mb-8">
                 <h2 class="text-xl font-bold text-gray-900 mb-4">Overview</h2>
                 <p class="text-gray-600 leading-relaxed mb-6">{{ $module->description }}</p>
-                
                 <h2 class="text-xl font-bold text-gray-900 mb-4">Exercises</h2>
                 <div class="space-y-4">
                     @for ($i = 1; $i <= $module->exercises_count; $i++)
@@ -45,7 +43,6 @@
                     @endfor
                 </div>
             </div>
-
             <div class="flex justify-end">
                 <form action="{{ route('modules.complete', $module->id) }}" method="POST">
                     @csrf

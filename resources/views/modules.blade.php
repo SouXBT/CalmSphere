@@ -1,13 +1,10 @@
 <x-app-layout>
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header -->
             <div class="mb-8">
                 <h1 class="text-2xl font-bold text-gray-900 mb-2">Interactive Modules</h1>
                 <p class="text-gray-500">Guided exercises and lessons to support your mental wellness journey</p>
             </div>
-
-            <!-- Progress Banner -->
             <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl p-8 mb-8 text-white shadow-lg relative overflow-hidden">
                 <div class="relative z-10">
                     <div class="flex items-center justify-between mb-2">
@@ -19,19 +16,14 @@
                         </div>
                     </div>
                     <p class="text-blue-50 mb-6">{{ $completedModules }} of {{ $totalModules }} modules completed</p>
-                    
                     <div class="w-full bg-black/20 rounded-full h-2 mb-2">
                         <div class="bg-white h-2 rounded-full transition-all duration-1000" style="width: {{ $progressPercentage }}%"></div>
                     </div>
                     <p class="text-sm text-blue-50">{{ round($progressPercentage) }}% complete</p>
                 </div>
-                
-                <!-- Decorative Circles -->
                 <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
                 <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
             </div>
-
-            <!-- Modules Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($modules as $module)
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex flex-col h-full">
@@ -48,10 +40,8 @@
                         </div>
                         <span class="text-xs font-semibold px-2 py-1 bg-gray-100 text-gray-600 rounded-lg">{{ $module->category }}</span>
                     </div>
-
                     <h3 class="font-bold text-gray-900 text-lg mb-2">{{ $module->title }}</h3>
                     <p class="text-gray-600 text-sm mb-6 flex-grow">{{ $module->description }}</p>
-
                     <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
                         <div class="flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

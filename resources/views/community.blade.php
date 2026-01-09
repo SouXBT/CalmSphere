@@ -6,12 +6,10 @@
                     <h1 class="text-2xl font-bold text-gray-900 mb-2">Community</h1>
                     <p class="text-gray-500">Connect, share, and grow with others on the same journey</p>
                 </div>
-                <button class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-sm hover:bg-blue-700 transition-colors">
+                <button onclick="document.getElementById('post-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); document.querySelector('textarea[name=content]').focus();" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-sm hover:bg-blue-700 transition-colors">
                     New Post
                 </button>
             </div>
-
-            <!-- Guidelines Banner -->
             <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 mb-8">
                 <div class="flex items-start gap-4">
                     <div class="p-2 bg-blue-100 rounded-lg text-blue-600">
@@ -25,17 +23,13 @@
                     </div>
                 </div>
             </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Main Feed -->
                 <div class="lg:col-span-2 space-y-6">
-                    <!-- Share Input -->
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100" id="post-form">
                         <h3 class="font-bold text-gray-900 mb-4">Share with the Community</h3>
                         <form action="{{ route('community.store') }}" method="POST">
                             @csrf
                             <textarea name="content" class="w-full bg-gray-50 border-transparent rounded-xl p-4 text-sm focus:border-blue-500 focus:bg-white focus:ring-0 transition-colors mb-4" rows="3" placeholder="What's on your mind? Share your thoughts, ask for support, or offer encouragement..." required></textarea>
-                            
                             <div class="flex flex-wrap gap-2 mb-4">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="category" value="Support Needed" class="peer sr-only">
@@ -54,7 +48,6 @@
                                     <span class="px-3 py-1 bg-gray-100 peer-checked:bg-orange-100 peer-checked:text-orange-600 rounded-full text-xs font-medium text-gray-600 transition-colors">Motivation</span>
                                 </label>
                             </div>
-
                             <button type="submit" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-sm transition-colors flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -63,14 +56,12 @@
                             </button>
                         </form>
                     </div>
-
                     <h3 class="font-bold text-gray-900 flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                         </svg>
                         Recent Posts
                     </h3>
-
                     @foreach($posts as $post)
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                         <div class="flex items-center justify-between mb-4">
@@ -89,21 +80,18 @@
                                 </svg>
                             </button>
                         </div>
-
                         @if($post->category)
                         <div class="mb-3">
                             <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-bold uppercase tracking-wide">{{ $post->category }}</span>
                         </div>
                         @endif
-
                         <p class="text-gray-700 mb-4">{{ $post->content }}</p>
-
                         <div class="flex items-center gap-6 pt-4 border-t border-gray-50">
-                            <button class="flex items-center gap-2 text-gray-500 hover:text-red-500 transition-colors">
+                            <button onclick="likePost({{ $post->id }}, this)" class="like-btn flex items-center gap-2 text-gray-500 hover:text-red-500 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                                 </svg>
-                                <span class="text-sm">{{ $post->likes }}</span>
+                                <span class="text-sm like-count">{{ $post->likes }}</span>
                             </button>
                             <button class="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,8 +103,6 @@
                     </div>
                     @endforeach
                 </div>
-
-                <!-- Sidebar -->
                 <div class="space-y-6">
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                         <h3 class="font-bold text-gray-900 mb-4">Trending Topics</h3>
@@ -127,7 +113,6 @@
                             <a href="#" class="block text-gray-600 hover:text-blue-600 text-sm font-medium">#PositiveVibes</a>
                         </div>
                     </div>
-
                     <div class="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl p-6 text-white shadow-lg">
                         <h3 class="font-bold text-lg mb-2">Need immediate help?</h3>
                         <p class="text-purple-100 text-sm mb-4">Our crisis counselors are available 24/7.</p>
@@ -142,3 +127,37 @@
         </div>
     </div>
 </x-app-layout>
+
+
+<script>
+function likePost(postId, button) {
+    const likeCount = button.querySelector('.like-count');
+    const currentLikes = parseInt(likeCount.textContent);
+    
+    // Optimistic UI update
+    likeCount.textContent = currentLikes + 1;
+    button.classList.add('text-red-500');
+    
+    // Send AJAX request
+    fetch(`/community/posts/${postId}/like`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ action: 'like' })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            likeCount.textContent = data.likes;
+        }
+    })
+    .catch(error => {
+        // Revert on error
+        likeCount.textContent = currentLikes;
+        button.classList.remove('text-red-500');
+        console.error('Error:', error);
+    });
+}
+</script>

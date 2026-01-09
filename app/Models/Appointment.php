@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
-
 class Appointment extends Model
 {
     protected $fillable = [
@@ -13,16 +10,13 @@ class Appointment extends Model
         'status',
         'type',
     ];
-
     protected $casts = [
         'appointment_time' => 'datetime',
     ];
-
     public function therapist()
     {
         return $this->belongsTo(Therapist::class);
     }
-
     public function user()
     {
         return $this->belongsTo(User::class);

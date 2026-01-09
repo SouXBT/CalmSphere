@@ -1,13 +1,10 @@
 <x-app-layout>
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header -->
             <div class="mb-8">
                 <h1 class="text-2xl font-bold text-gray-900 mb-2">Find Your Therapist</h1>
                 <p class="text-gray-500">Connect with licensed mental health professionals who can help you on your journey</p>
             </div>
-
-            <!-- Verified Banner -->
             <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl p-6 mb-8 text-white flex items-start gap-4 shadow-lg">
                 <div class="p-2 bg-white/20 rounded-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -19,8 +16,6 @@
                     <p class="text-blue-50 text-sm opacity-90">Every therapist on our platform is licensed, insured, and has undergone thorough background checks. Your safety and privacy are our top priorities.</p>
                 </div>
             </div>
-
-            <!-- Therapists Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 @foreach($therapists as $therapist)
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
@@ -47,11 +42,9 @@
                             </div>
                         </div>
                     </div>
-
                     <p class="text-gray-600 mb-6 text-sm leading-relaxed">
                         {{ $therapist->title }} with {{ $therapist->experience_years }}+ years of experience helping individuals overcome {{ strtolower($therapist->specialties[0]) }}.
                     </p>
-
                     <div class="space-y-3 mb-6">
                         <div class="flex items-center text-sm text-gray-600">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -71,7 +64,6 @@
                             @endforeach
                         </div>
                     </div>
-
                     <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-50">
                         <div>
                             <span class="text-2xl font-bold text-gray-900">${{ $therapist->price_per_session }}</span>

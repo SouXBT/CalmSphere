@@ -1,10 +1,7 @@
 <?php
-
 namespace Database\Seeders;
-
 use Illuminate\Database\Seeder;
 use App\Models\Module;
-
 class ModuleSeeder extends Seeder
 {
     public function run()
@@ -53,7 +50,6 @@ class ModuleSeeder extends Seeder
                 'exercises_count' => 1,
             ],
         ];
-
         foreach ($modules as $module) {
             Module::create($module);
         }

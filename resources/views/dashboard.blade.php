@@ -1,15 +1,11 @@
 <x-app-layout>
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Welcome Banner -->
             <div class="bg-gradient-to-r from-blue-400 to-purple-400 rounded-3xl p-8 mb-8 text-white shadow-lg">
                 <h1 class="text-3xl font-bold mb-2">Welcome back, {{ Auth::user()->name }}!</h1>
                 <p class="text-blue-50 text-lg">You're doing great! Keep up your mental wellness journey.</p>
             </div>
-
-            <!-- Stats Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <!-- Streak -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-500 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -19,8 +15,6 @@
                     <div class="text-2xl font-bold text-gray-900 mb-1">{{ $streak }} days</div>
                     <div class="text-sm text-gray-500">Current Streak</div>
                 </div>
-
-                <!-- Mood Entries -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-500 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -30,8 +24,6 @@
                     <div class="text-2xl font-bold text-gray-900 mb-1">{{ $moodEntriesCount }}</div>
                     <div class="text-sm text-gray-500">Mood Entries</div>
                 </div>
-
-                <!-- Community Posts -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-500 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -41,8 +33,6 @@
                     <div class="text-2xl font-bold text-gray-900 mb-1">{{ $communityPostsCount }}</div>
                     <div class="text-sm text-gray-500">Community Posts</div>
                 </div>
-
-                <!-- Modules Completed -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
                     <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-orange-500 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,9 +43,7 @@
                     <div class="text-sm text-gray-500">Modules Completed</div>
                 </div>
             </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Upcoming Sessions -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-lg font-bold text-gray-900">Upcoming Sessions</h2>
@@ -84,14 +72,11 @@
                             </button>
                         </div>
                         @endforeach
-                        
                         @if($upcomingSessions->isEmpty())
                             <p class="text-gray-500 text-center py-4">No upcoming sessions.</p>
                         @endif
                     </div>
                 </div>
-
-                <!-- Recent Moods -->
                 <div class="bg-white rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-lg font-bold text-gray-900">Recent Moods</h2>
@@ -117,7 +102,6 @@
                             </div>
                         </div>
                         @endforeach
-
                         @if($recentMoods->isEmpty())
                             <p class="text-gray-500 text-center py-4">No mood entries yet.</p>
                         @endif
